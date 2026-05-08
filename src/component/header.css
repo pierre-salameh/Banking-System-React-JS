@@ -1,0 +1,53 @@
+.header-container {
+background: linear-gradient(90deg, #020617, #0b1e3a);
+color: white;
+padding: 20px 30px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+box-shadow: 0 5px 20px rgba(0,0,0,0.6);
+border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.header-left h1 {
+margin: 0;
+font-size: 24px;
+letter-spacing: 1px;
+}
+
+.header-user {
+color: #94a3b8;
+font-size: 14px;
+}
+
+.header-buttons {
+display: flex;
+gap: 10px;
+}
+
+.header-btn {
+padding: 8px 16px;
+border: none;
+border-radius: 8px;
+cursor: pointer;
+color: white;
+font-size: 14px;
+transition: 0.3s;
+}
+
+.logout-btn {
+background: linear-gradient(90deg,#1e3a8a,#2563eb);
+}
+
+.reset-btn {
+background: linear-gradient(90deg,#7f1d1d,#dc2626);
+}
+
+.header-btn:hover {
+transform: translateY(-2px);
+box-shadow: 0 8px 15px rgba(0,0,0,0.5);
+}
+
+.header-wrapper {
+margin-bottom: 20px;
+}

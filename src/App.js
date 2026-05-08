@@ -1,25 +1,48 @@
-import logo from './logo.svg';
-import './App.css';
+import Header from "./component/header";
+import Fotter from "./component/fotter";
+import CustomersList from "./component/CustomersList";
+import Auth from "./component/Auth";
+import UserPage from "./component/UserPage";
+import CustomerPage from "./component/CustomerPage";
+import { useState } from "react";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+export default function App() {
+
+const [isLoggedIn, setIsLoggedIn] = useState(
+localStorage.getItem("isLoggedIn") === "true"
+);
+
+const user = JSON.parse(localStorage.getItem("currentUser"));
+
+return (
+<div>
+
+{isLoggedIn ? (
+
+user?.role === "admin" || user?.role === "superadmin" ? (
+
+<>
+<Header setIsLoggedIn={setIsLoggedIn} />
+<CustomersList />
+<Fotter/>
+</>
+
+) : user?.role === "user" ? (
+
+<UserPage />
+
+) : user?.role === "customer" ? (
+
+<CustomerPage />
+
+) : null
+
+) : (
+
+<Auth setIsLoggedIn={setIsLoggedIn} />
+
+)}
+
+</div>
+);
 }
-
-export default App;
